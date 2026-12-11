@@ -14,7 +14,7 @@ textarea{min-height:64px;resize:vertical}
 .col3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.col2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:10px 18px;background:var(--azul);color:#fff;cursor:pointer;white-space:nowrap}
 button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button.ver{background:var(--verde)}button:disabled{opacity:.5;cursor:default}
-.aviso{padding:10px 14px;border-radius:8px;background:#eef2ff;margin-top:12px;display:none}.aviso.err{background:#ffe8e8;color:#a40000}.aviso.ok{background:#e6f7ee;color:#075c2e}
+.aviso{padding:10px 14px;border-radius:8px;background:#eef2ff;margin-top:12px;display:none}.aviso.err{background:#ffe8e8;color:#a40000}.aviso.nota{background:#fff6d9;color:#5c4400}.aviso.ok{background:#e6f7ee;color:#075c2e}
 .barra{height:8px;background:#dfe4fb;border-radius:4px;margin-top:8px;overflow:hidden}.barra div{height:100%;background:var(--azul);width:0;transition:width 1s linear}
 .minis{display:flex;gap:10px;flex-wrap:wrap}.mini{position:relative;border:3px solid transparent;border-radius:8px;cursor:pointer;line-height:0;background:#000;min-width:60px;min-height:150px}
 .mini img{height:150px;border-radius:5px;display:block}.mini.sel{border-color:var(--verde)}.mini i{position:absolute;left:6px;top:6px;background:#111;color:#fff;font:700 13px/22px Arial;width:22px;text-align:center;border-radius:5px;font-style:normal}
@@ -22,7 +22,7 @@ button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button
 .laminas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}.lam{border:1px solid var(--borde);border-radius:8px;overflow:hidden;background:#fff}
 .lam div.im{height:170px;display:flex;align-items:center;justify-content:center;background:#fafafa;cursor:zoom-in}.lam img{max-width:100%;max-height:170px}.lam p{margin:0;padding:8px 10px;font-size:12px;border-top:1px solid var(--borde)}
 .gir{display:inline-block;width:16px;height:16px;border:3px solid #c5cdf5;border-top-color:var(--azul);border-radius:50%;animation:g 1s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes g{to{transform:rotate(360deg)}}
-.oculto{display:none}ol{padding-left:20px;margin:8px 0}ol li{margin:6px 0}code{background:#eef;padding:1px 5px;border-radius:4px}
+.oculto{display:none}.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px;background:#f7f8fb;border:1px solid var(--borde);border-radius:8px;padding:10px 14px}.fmts b{display:block;font-size:12px;color:#556;margin-bottom:3px}.fmts label{display:inline-flex;align-items:center;gap:4px;font-weight:400;margin:2px 10px 2px 0;font-size:13px;cursor:pointer}.fmts input{margin:0}ol{padding-left:20px;margin:8px 0}ol li{margin:6px 0}code{background:#eef;padding:1px 5px;border-radius:4px}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
 </style></head><body>
 <header><b>Capturas VDX</b><span>Del showcase al PPT</span>
@@ -42,25 +42,26 @@ button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button
 </div>
 <div id="pApp" class="oculto">
 <div class="caja"><h2>1. Campaña</h2>
-  <label>Enlace del showcase</label><input type="text" id="showcase" placeholder="https://showcase.vdx.tv/cc/a/0/#xxxxxx">
   <label>Nombre de la campaña <small>(sale en la portada y en el nombre de los archivos)</small></label><input type="text" id="nombre" placeholder="Ford Everest V6">
-  <div class="col3">
-    <div><label>CTV</label><select id="fCtv"><option value="true">Incluir</option><option value="false">No incluir</option></select></div>
-    <div><label>Escritorio expandible</label><select id="fDesk"><option>300x250</option><option>300x600</option><option>970x250</option><option>160x600</option><option>728x90</option><option value="no">No incluir</option></select></div>
-    <div><label>Móvil expandible</label><select id="fMov"><option>300x600</option><option>300x250</option><option value="no">No incluir</option></select></div>
-  </div>
-  <div class="col2">
-    <div><label>Webs de escritorio <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea id="wDesk" placeholder="Al Jazeera UAE | https://www.aljazeera.com/where/united-arab-emirates/"></textarea></div>
-    <div><label>Webs de móvil <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea id="wMov" placeholder="ArabGT | https://en.arabgt.com/..."></textarea></div>
-  </div>
-  <div style="margin-top:14px"><button id="bGen">Generar capturas y PPT</button></div>
-  <div class="aviso" id="avGen"></div>
 </div>
-<div class="caja oculto" id="paso3"><h2>2. Resultado</h2>
+<div id="creas"></div>
+<div style="margin:-6px 0 18px"><button class="sec" id="bMas">+ Añadir otra creatividad</button></div>
+<div class="caja"><button id="bGen">Generar capturas y PPT</button><div class="aviso" id="avGen"></div></div>
+<template id="tCrea"><div class="caja crea">
+  <div style="display:flex;align-items:center;gap:10px"><h2 style="margin:0;flex:1">2. Creatividad <span class="num"></span></h2><a class="quitar" style="color:#a40000;cursor:pointer;font-size:13px">Quitar</a></div>
+  <div class="col2"><div><label>Nombre de la creatividad <small>(por ejemplo: Árabe, Versión 2)</small></label><input type="text" class="cNombre"></div>
+  <div><label>Enlace del showcase</label><input type="text" class="cShow" placeholder="https://showcase.vdx.tv/cc/a/0/#xxxxxx"></div></div>
+  <label>Formatos</label><div class="fmts"></div>
+  <div class="col2">
+    <div><label>Webs para escritorio <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea class="cWD" placeholder="Al Jazeera UAE | https://www.aljazeera.com/where/united-arab-emirates/"></textarea></div>
+    <div><label>Webs para móvil <small>(una por línea; opcional: Nombre | dirección)</small></label><textarea class="cWM" placeholder="ArabGT | https://en.arabgt.com/..."></textarea></div>
+  </div>
+</div></template>
+<div class="caja oculto" id="paso3"><h2>3. Resultado</h2>
   <div id="desc"></div><div class="aviso" id="avRes"></div>
   <div class="laminas" id="laminas"></div>
 </div>
-<div class="caja oculto" id="paso4"><h2>3. ¿Quieres otra escena? <small>(opcional)</small></h2>
+<div class="caja oculto" id="paso4"><h2>4. ¿Quieres otra escena? <small>(opcional)</small></h2>
   <p style="margin:0 0 6px;color:#556">El programa ya ha elegido la mejor de cada fila (en verde). Si prefieres otra, púlsala y luego «Rehacer con mis escenas».</p>
   <div id="escenas"></div>
   <div style="margin-top:16px"><button id="bRe">Rehacer con mis escenas</button> <button class="sec" id="bNuevas">Capturar escenas distintas</button></div>
@@ -82,24 +83,35 @@ $('bGuardar').onclick=async()=>{TOK=$('llave').value.trim();REPO=$('repo').value
   try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml');mem.set('vdx_llave',TOK);mem.set('vdx_repo',REPO);aviso('avLlave','');ver(true);listar()}
   catch(e){aviso('avLlave',e.status===401?'La llave no es válida. Cópiala entera otra vez.':'La llave no llega al repositorio vdx-capturas. Revisa los pasos 2 y 3.','err')}};
 async function listar(){try{const l=await gh('/repos/'+REPO+'/contents/campanas?ref=resultados');$('antiguas').length=1;l.filter(x=>x.type==='dir').forEach(x=>$('antiguas').add(new Option(x.name,x.name)))}catch(e){}}
-const webs=id=>$(id).value.split('\n').map(l=>l.trim()).filter(Boolean).join(' ; ');
-function escenasTxt(){return Object.entries(elegidas).map(([k,v])=>k+'='+(Array.isArray(v)?v.join('+'):v)).join(', ')}
+const GRUPOS=[['Tele',[['TV EXPERIENCE > CTV','CTV',1],['DIGITAL VIDEO > OTT','OTT']]],['Vídeo (instream)',[['DIGITAL VIDEO > Desktop Instream','Escritorio'],['DIGITAL VIDEO > Mobile Instream','Móvil']]],
+ ['Escritorio expandible',['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > EXPANDABLE > '+t,t,t==='300x250'])],['Escritorio no expandible',['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > INFRAME > '+t,t])],
+ ['Móvil expandible',['300x250','300x600'].map(t=>['IN-PAGE MOBILE > EXPANDABLE > '+t,t,t==='300x600'])],['Móvil no expandible',['300x250','300x600'].map(t=>['IN-PAGE MOBILE > INFRAME > '+t,t])]];
+function renum(){const cs=document.querySelectorAll('.crea');cs.forEach((c,i)=>{c.querySelector('.num').textContent=cs.length>1?i+1:'';c.querySelector('.quitar').style.display=cs.length>1?'':'none'})}
+function nuevaCrea(d){const c=$('tCrea').content.firstElementChild.cloneNode(true);const fm=c.querySelector('.fmts');
+  GRUPOS.forEach(([g,fs])=>{const div=document.createElement('div');div.innerHTML='<b>'+g+'</b>';fs.forEach(([ruta,txt,def])=>{const l=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.value=ruta;i.checked=d?d.formatos.includes(ruta):!!def;l.appendChild(i);l.appendChild(document.createTextNode(txt));div.appendChild(l)});fm.appendChild(div)});
+  if(d){c.querySelector('.cNombre').value=d.nombre||'';c.querySelector('.cShow').value=d.showcase||'';c.querySelector('.cWD').value=d.webs_escritorio||'';c.querySelector('.cWM').value=d.webs_movil||''}
+  c.querySelector('.quitar').onclick=()=>{c.remove();renum()};$('creas').appendChild(c);renum()}
+$('bMas').onclick=()=>nuevaCrea();
+function leerForm(){return{nombre:limpio($('nombre').value),creatividades:[...document.querySelectorAll('.crea')].map(c=>({nombre:c.querySelector('.cNombre').value.trim(),showcase:c.querySelector('.cShow').value.trim(),formatos:[...c.querySelectorAll('.fmts input:checked')].map(i=>i.value),webs_escritorio:c.querySelector('.cWD').value.trim(),webs_movil:c.querySelector('.cWM').value.trim()}))}}
+function ponerForm(f){$('nombre').value=f.nombre||'';$('creas').innerHTML='';(f.creatividades&&f.creatividades.length?f.creatividades:[null]).forEach(c=>nuevaCrea(c))}
 let paso=0;
 async function generar(modo){ // modo: 'nuevo' | 'escenas' | 'otras'
-  const nombre=limpio($('nombre').value),sc=$('showcase').value.trim();
-  if(!/^https:\/\/showcase\.vdx\.tv\//.test(sc))return aviso('avGen','Pega un enlace que empiece por https://showcase.vdx.tv/','err');
+  const form=leerForm(),nombre=form.nombre;
   if(!nombre)return aviso('avGen','Pon un nombre a la campaña.','err');
-  const inputs={showcase:sc,nombre,webs_escritorio:webs('wDesk'),webs_movil:webs('wMov'),ctv:$('fCtv').value,escritorio:$('fDesk').value,movil:$('fMov').value,escenas:modo==='escenas'?escenasTxt():'',nuevas:modo==='otras'?'true':'false'};
-  const botones=['bGen','bRe','bNuevas'];botones.forEach(b=>$(b).disabled=true);const t0=Date.now();const estim=modo==='escenas'?130:190;
+  for(const c of form.creatividades){if(!/^https:\/\/showcase\.vdx\.tv\//.test(c.showcase))return aviso('avGen','Cada creatividad necesita un enlace que empiece por https://showcase.vdx.tv/','err');if(!c.formatos.length)return aviso('avGen','Marca al menos un formato en cada creatividad.','err')}
+  if(modo==='escenas')form.elegidas=elegidas;
+  const nUn=form.creatividades.reduce((a,c)=>a+c.formatos.length,0);
+  const inputs={config:JSON.stringify(form),nuevas:modo==='otras'?'true':'false'};
+  const botones=['bGen','bRe','bNuevas'];botones.forEach(b=>$(b).disabled=true);const t0=Date.now();const estim=(modo==='escenas'?90:110)+nUn*22;
   const pinta=t=>aviso('avGen',t+' <small>'+Math.round((Date.now()-t0)/1000)+' s · suele tardar unos '+Math.round(estim/60)+' minutos</small><div class="barra"><div style="width:'+Math.min(96,(Date.now()-t0)/10/estim)+'%"></div></div>','',1);
   const fin=(t,tipo)=>{clearInterval(reloj);botones.forEach(b=>$(b).disabled=false);aviso('avGen',t,tipo)};
   let txt='Poniendo en marcha…';const reloj=setInterval(()=>pinta(txt),1000);pinta(txt);
   try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs})});
     let run=null;for(let i=0;i<30&&!run;i++){await new Promise(r=>setTimeout(r,3000));const l=await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/runs?event=workflow_dispatch&per_page=5');run=l.workflow_runs.find(r=>new Date(r.created_at).getTime()>=t0-15000)}
     if(!run)return fin('No he conseguido arrancar. Prueba otra vez en un minuto.','err');
-    const NOM={'Instalar lo necesario':'Preparando el navegador…','Preparar la campaña':'Leyendo el showcase…','Recuperar las escenas ya capturadas de esta campaña':'Recuperando escenas…','Capturar y montar los PPT':'Capturando y montando los PPT…','Guardar en la rama "resultados" (sitio fijo por campaña)':'Guardando el resultado…'};
+    const NOM={'Instalar lo necesario':'Preparando el navegador…','Preparar la campaña':'Leyendo los showcase…','Recuperar las escenas ya capturadas de esta campaña':'Recuperando escenas…','Capturar y montar los PPT':'Capturando y montando los PPT…','Guardar en la rama "resultados" (sitio fijo por campaña)':'Guardando el resultado…'};
     for(;;){await new Promise(r=>setTimeout(r,5000));const r=await gh('/repos/'+REPO+'/actions/runs/'+run.id);
-      if(r.status==='completed'){if(r.conclusion!=='success'){let donde='';try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0].steps.find(s=>s.conclusion==='failure');if(s)donde=s.name==='Preparar la campaña'?' No he podido leer ese showcase o no tiene los formatos elegidos.':' Falló en el paso «'+s.name+'».'}catch(e){}return fin('No ha salido bien.'+donde,'err')}break}
+      if(r.status==='completed'){if(r.conclusion!=='success'){let donde='';try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0].steps.find(s=>s.conclusion==='failure');if(s)donde=s.name==='Preparar la campaña'?' No he podido leer el showcase o no tiene ninguno de los formatos marcados.':' Falló en el paso «'+s.name+'».'}catch(e){}return fin('No ha salido bien.'+donde,'err')}break}
       try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0]&&j.jobs[0].steps.find(s=>s.status==='in_progress');if(s&&NOM[s.name])txt=NOM[s.name];else if(r.status==='queued')txt='En cola…'}catch(e){}}
     fin('Hecho en '+Math.round((Date.now()-t0)/1000)+' segundos.','ok');await cargar(slug(nombre));listar()
   }catch(e){fin(e.status===401||e.status===403?'La llave ha caducado o no tiene permiso. Pulsa «Cambiar llave» arriba.':'Se ha cortado la conexión ('+e.message+'). Prueba otra vez.','err')}}
@@ -112,17 +124,26 @@ async function cargar(s){slugAct=s;$('paso3').classList.remove('oculto');$('desc
   let lista,laminas=[],esc={},cfg=null;
   try{lista=await gh('/repos/'+REPO+'/contents/campanas/'+s+'?ref=resultados')}catch(e){$('desc').innerHTML='Todavía no hay resultado guardado para esta campaña.';return}
   try{[laminas,esc,cfg]=await Promise.all([jsonDe(s,'laminas.json').catch(()=>[]),jsonDe(s,'escenas.json').catch(()=>({})),jsonDe(s,'campana.json').catch(()=>null)])}catch(e){}
-  $('desc').innerHTML='';lista.filter(x=>x.name.endsWith('.pptx')).forEach(x=>{const b=document.createElement('button');b.className='ver';b.style.marginRight='10px';b.textContent='Descargar '+(x.name.startsWith('Disp')?'diapositiva de dispositivos':'PPT de capturas');b.onclick=()=>bajar(s,x.name,b);$('desc').appendChild(b)});
-  crudo(s,'avisos.txt').then(b=>b.text()).then(t=>{const f=t.trim().split('\n').filter(Boolean).map(l=>/hueco: null/.test(l)?'No he encontrado hueco de anuncio en la web «'+l.split(' ')[0].replace(/_/g,'.')+'»; esa web no sale en el PPT.':l.replace(/^ERROR /,''));if(f.length)aviso('avRes','Aviso: '+f.join('<br>'),'err')}).catch(()=>{});
+  $('desc').innerHTML='';lista.filter(x=>x.name.endsWith('.pptx')).forEach(x=>{const b=document.createElement('button');b.className='ver';b.style.marginRight='10px';b.style.marginBottom='8px';b.textContent='Descargar '+(x.name.startsWith('Disp')?'dispositivos'+(x.name.includes(' - ')?' · '+x.name.split(' - ').pop().replace('.pptx',''):''):'PPT de capturas');b.onclick=()=>bajar(s,x.name,b);$('desc').appendChild(b)});
+  crudo(s,'avisos.txt').then(b=>b.text()).then(t=>{const un=id=>{const u=cfg&&cfg.unidades&&cfg.unidades.find(u=>u.id===id);return u?((u.creatividad?u.creatividad+' · ':'')+u.etiqueta):id};
+    const f=t.trim().split('\n').filter(Boolean).map(l=>{const p=l.split(' ');
+      if(p[0]==='SINHUECO')return 'No he encontrado dónde poner '+un(p[1])+' en '+p[2]+'; esa web no sale.';
+      if(p[0]==='APROX')return un(p[1])+' en '+p[2]+': no he encontrado un hueco de anuncio y lo he colocado en un sitio aproximado. Revísalo.';
+      if(p[0]==='SINVIDEO')return un(p[1])+' en '+p[2]+': la página no tiene reproductor de vídeo; lo he puesto sobre una imagen grande. Mejor usa una página con vídeo.';
+      if(p[0]==='FALLOFORMATO')return 'No he podido capturar '+un(p[1])+' del showcase.';
+      if(p[0]==='AVISO')return l.slice(6);return null}).filter(Boolean);
+    if(f.length)aviso('avRes','Avisos:<br>· '+f.join('<br>· '),'nota')}).catch(()=>{});
   laminas.forEach(l=>{const d=document.createElement('div');d.className='lam';d.innerHTML='<div class="im"><img></div><p></p>';d.querySelector('p').textContent=l.titulo;const i=d.querySelector('img');img(i,s,l.img);d.querySelector('.im').onclick=()=>{$('zoom').querySelector('img').src=i.src;$('zoom').style.display='flex'};$('laminas').appendChild(d)});
-  if(cfg){$('showcase').value=cfg.showcase;$('nombre').value=cfg.nombre;const tx=o=>o?o.webs.map(w=>w.nombre+' | '+w.url).join('\n'):'';$('wDesk').value=tx(cfg.desktop);$('wMov').value=tx(cfg.movil);$('fCtv').value=cfg.ctv?'true':'false';$('fDesk').value=cfg.desktop?cfg.desktop.ancho+'x'+cfg.desktop.alto:'no';$('fMov').value=cfg.movil?cfg.movil.ancho+'x'+cfg.movil.alto:'no'}
-  elegidas={};const filas=[];for(const[k,o]of Object.entries(esc)){if(k==='ctv'){elegidas.ctv=[...o.usadas];filas.push(['ctv',0,'CTV · teaser',o]);filas.push(['ctv',1,'CTV · con QR (engaged)',o])}else{elegidas[k]=o.usadas[0];filas.push([k,-1,o.titulo,o])}}
+  if(cfg&&cfg.formulario)ponerForm(cfg.formulario);
+  else if(cfg&&cfg.showcase)ponerForm({nombre:cfg.nombre,creatividades:[{nombre:'',showcase:cfg.showcase,formatos:[cfg.ctv&&'TV EXPERIENCE > CTV',cfg.desktop&&cfg.desktop.formato,cfg.movil&&cfg.movil.formato].filter(Boolean),webs_escritorio:cfg.desktop?cfg.desktop.webs.map(w=>w.nombre+' | '+w.url).join('\n'):'',webs_movil:cfg.movil?cfg.movil.webs.map(w=>w.nombre+' | '+w.url).join('\n'):''}]});
+  elegidas={};const filas=[];const viejo=!Object.keys(esc).some(k=>k.includes('.'));
+  if(!viejo)for(const[k,o]of Object.entries(esc)){const mk=k.replace('.','_');if(o.doble){elegidas[k]=[...o.usadas];filas.push([k,mk,0,o.titulo+' · teaser',o]);filas.push([k,mk,1,o.titulo+' · engaged',o])}else{elegidas[k]=o.usadas[0];filas.push([k,mk,-1,o.titulo,o])}}
   $('paso4').classList.toggle('oculto',!filas.length);$('escenas').innerHTML='';
-  filas.forEach(([k,i,t,o])=>{const h=document.createElement('h3');h.textContent=t;const c=document.createElement('div');c.className='minis';
-    for(let j=1;j<=o.n;j++){const m=document.createElement('div');m.className='mini'+((i<0?elegidas[k]:elegidas.ctv[i])===j?' sel':'');m.innerHTML='<img><i>'+j+'</i>';img(m.querySelector('img'),s,'mini/'+k+'_c'+j+'.jpg');
-      m.onclick=()=>{if(i<0)elegidas[k]=j;else elegidas.ctv[i]=j;c.querySelectorAll('.mini').forEach(x=>x.classList.remove('sel'));m.classList.add('sel')};c.appendChild(m)}
+  filas.forEach(([k,mk,i,t,o])=>{const h=document.createElement('h3');h.textContent=t;const c=document.createElement('div');c.className='minis';
+    for(let j=1;j<=o.n;j++){const m=document.createElement('div');m.className='mini'+((i<0?elegidas[k]:elegidas[k][i])===j?' sel':'');m.innerHTML='<img><i>'+j+'</i>';img(m.querySelector('img'),s,'mini/'+mk+'_c'+j+'.jpg');
+      m.onclick=()=>{if(i<0)elegidas[k]=j;else elegidas[k][i]=j;c.querySelectorAll('.mini').forEach(x=>x.classList.remove('sel'));m.classList.add('sel')};c.appendChild(m)}
     $('escenas').appendChild(h);$('escenas').appendChild(c)})}
 $('zoom').onclick=()=>$('zoom').style.display='none';
 $('antiguas').onchange=()=>{if($('antiguas').value)cargar($('antiguas').value)};
-if(TOK){ver(true);listar()}else ver(false);
+nuevaCrea();if(TOK){ver(true);listar()}else ver(false);
 </script></body></html>
