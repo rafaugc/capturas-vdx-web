@@ -26,15 +26,15 @@ button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}#zoom img{max-width:94vw;max-height:94vh}
 </style></head><body>
 <header><b>Capturas VDX</b><span>Del showcase al PPT</span>
-  <span style="margin-left:auto"><select id="antiguas" style="width:auto"><option value="">Abrir una campaña anterior…</option></select></span><a id="bLlave">Cambiar llave</a></header>
+  <span style="margin-left:auto"><select id="antiguas" style="width:auto"><option value="">Abrir una campaña anterior…</option></select></span><select id="idioma" style="width:auto"><option value="es">Español</option><option value="en">English</option></select><a id="bLlave">Cambiar llave</a></header>
 <main>
 <div class="caja oculto" id="pLlave"><h2>Conectar (solo la primera vez)</h2>
-  <p style="margin:0">Esta pantalla necesita una «llave» para poder lanzar las capturas en tu nombre. Se crea una vez y se queda guardada en este navegador.</p>
+  <p style="margin:0" data-t="h_intro">Esta pantalla necesita una «llave» para poder lanzar las capturas en tu nombre. Se crea una vez y se queda guardada en este navegador.</p>
   <ol>
-    <li>Abre <a target="_blank" href="https://github.com/settings/personal-access-tokens/new?name=Capturas+VDX&description=Pantalla+de+capturas+VDX&target_name=rafaugc&expires_in=365">esta página para crear la llave</a> (ya viene con el nombre puesto).</li>
-    <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <code>vdx-capturas</code>.</li>
-    <li>En <b>Permissions → Repository permissions</b> pon <b>Actions: Read and write</b> y <b>Contents: Read-only</b>.</li>
-    <li>Pulsa <b>Generate token</b>, copia el texto que empieza por <code>github_pat_</code> y pégalo aquí:</li>
+    <li data-t="h_p1">Abre <a target="_blank" href="https://github.com/settings/personal-access-tokens/new?name=Capturas+VDX&description=Pantalla+de+capturas+VDX&target_name=rafaugc&expires_in=365">esta página para crear la llave</a> (ya viene con el nombre puesto).</li>
+    <li data-t="h_p2">En <b>Repository access</b> elige <b>Only select repositories</b> y marca <code>vdx-capturas</code>.</li>
+    <li data-t="h_p3">En <b>Permissions → Repository permissions</b> pon <b>Actions: Read and write</b> y <b>Contents: Read-only</b>.</li>
+    <li data-t="h_p4">Pulsa <b>Generate token</b>, copia el texto que empieza por <code>github_pat_</code> y pégalo aquí:</li>
   </ol>
   <input type="password" id="llave" placeholder="github_pat_…">
   <label>Repositorio <small>(no lo cambies)</small></label><input type="text" id="repo" value="rafaugc/vdx-capturas">
@@ -62,30 +62,36 @@ button.sec{background:#fff;color:var(--azul);border:1px solid var(--azul)}button
   <div class="laminas" id="laminas"></div>
 </div>
 <div class="caja oculto" id="paso4"><h2>4. ¿Quieres otra escena? <small>(opcional)</small></h2>
-  <p style="margin:0 0 6px;color:#556">El programa ya ha elegido la mejor de cada fila (en verde). Si prefieres otra, púlsala y luego «Rehacer con mis escenas».</p>
+  <p style="margin:0 0 6px;color:#556" data-t="h_esc">El programa ya ha elegido la mejor de cada fila (en verde). Si prefieres otra, púlsala y luego «Rehacer con mis escenas».</p>
   <div id="escenas"></div>
   <div style="margin-top:16px"><button id="bRe">Rehacer con mis escenas</button> <button class="sec" id="bNuevas">Capturar escenas distintas</button></div>
 </div>
 </div>
 </main><div id="zoom"><img></div>
-<script>
+<script>const D={"Del showcase al PPT": "From showcase to PPT", "Abrir una campaña anterior…": "Open a previous campaign…", "Cambiar llave": "Change key", "Conectar (solo la primera vez)": "Connect (first time only)", "Repositorio": "Repository", "(no lo cambies)": "(don't change it)", "Guardar llave": "Save key", "1. Campaña": "1. Campaign", "Nombre de la campaña": "Campaign name", "(sale en la portada y en el nombre de los archivos)": "(shown on the cover and in the file names)", "+ Añadir otra creatividad": "+ Add another creative", "Generar capturas y PPT": "Generate screenshots and PPT", "2. Creatividad": "2. Creative", "Quitar": "Remove", "Nombre de la creatividad": "Creative name", "(por ejemplo: Árabe, Versión 2)": "(for example: Arabic, Version 2)", "Enlace del showcase": "Showcase link", "Formatos": "Formats", "Webs para escritorio": "Desktop sites", "Webs para móvil": "Mobile sites", "(una por línea; opcional: Nombre | dirección)": "(one per line; optional: Name | address)", "3. Resultado": "3. Result", "4. ¿Quieres otra escena?": "4. Want a different scene?", "(opcional)": "(optional)", "Rehacer con mis escenas": "Redo with my scenes", "Capturar escenas distintas": "Capture different scenes", "Tele": "TV", "Vídeo (instream)": "Video (instream)", "Escritorio": "Desktop", "Móvil": "Mobile", "Escritorio expandible": "Desktop expandable", "Escritorio no expandible": "Desktop non-expandable", "Móvil expandible": "Mobile expandable", "Móvil no expandible": "Mobile non-expandable", "Pega la llave.": "Paste the key.", "Comprobando…": "Checking…", "La llave no es válida. Cópiala entera otra vez.": "The key is not valid. Copy the whole thing again.", "La llave no llega al repositorio vdx-capturas. Revisa los pasos 2 y 3.": "The key can't reach the vdx-capturas repository. Check steps 2 and 3.", "Pon un nombre a la campaña.": "Give the campaign a name.", "Cada creatividad necesita un enlace que empiece por https://showcase.vdx.tv/": "Each creative needs a link starting with https://showcase.vdx.tv/", "Marca al menos un formato en cada creatividad.": "Tick at least one format in each creative.", " s · suele tardar unos ": " s · it usually takes about ", " minutos": " minutes", "Poniendo en marcha…": "Starting up…", "No he conseguido arrancar. Prueba otra vez en un minuto.": "I couldn't get it started. Try again in a minute.", "Preparando el navegador…": "Preparing the browser…", "Leyendo los showcase…": "Reading the showcases…", "Recuperando escenas…": "Recovering scenes…", "Capturando y montando los PPT…": "Capturing and building the PPTs…", "Guardando el resultado…": "Saving the result…", " No he podido leer el showcase o no tiene ninguno de los formatos marcados.": " I couldn't read the showcase, or it has none of the ticked formats.", " Falló en el paso «": " It failed at step “", "».": "”.", "No ha salido bien.": "It didn't work.", "En cola…": "Queued…", "Hecho en ": "Done in ", " segundos.": " seconds.", "La llave ha caducado o no tiene permiso. Pulsa «Cambiar llave» arriba.": "The key has expired or lacks permission. Click “Change key” at the top.", "Se ha cortado la conexión (": "The connection dropped (", "). Prueba otra vez.": "). Try again.", "Descargando…": "Downloading…", "No he podido descargarlo.": "I couldn't download it.", "Cargando el resultado…": "Loading the result…", "Todavía no hay resultado guardado para esta campaña.": "There is no saved result for this campaign yet.", "Descargar ": "Download ", "dispositivos": "devices slide", "PPT de capturas": "screenshots PPT", "No he encontrado dónde poner ": "I couldn't find where to place ", " en ": " on ", "; esa web no sale.": "; that site is left out.", ": no he encontrado un hueco de anuncio y lo he colocado en un sitio aproximado. Revísalo.": ": I couldn't find an ad slot, so I placed it in an approximate spot. Please check it.", ": la página no tiene reproductor de vídeo; lo he puesto sobre una imagen grande. Mejor usa una página con vídeo.": ": the page has no video player, so I placed it over a large image. Better use a page with video.", "No he podido capturar ": "I couldn't capture ", " del showcase.": " from the showcase.", "Avisos:<br>· ": "Notes:<br>· ", "GitHub respondió ": "GitHub answered "};const HT={"h_intro": "This screen needs a “key” so it can launch the captures on your behalf. You create it once and it stays saved in this browser.", "h_p1": "Open <a target=\"_blank\" href=\"https://github.com/settings/personal-access-tokens/new?name=Capturas+VDX&description=Pantalla+de+capturas+VDX&target_name=rafaugc&expires_in=365\">this page to create the key</a> (the name is already filled in).", "h_p2": "Under <b>Repository access</b> choose <b>Only select repositories</b> and tick <code>vdx-capturas</code>.", "h_p3": "Under <b>Permissions → Repository permissions</b> set <b>Actions: Read and write</b> and <b>Contents: Read-only</b>.", "h_p4": "Click <b>Generate token</b>, copy the text that starts with <code>github_pat_</code> and paste it here:", "h_esc": "The program has already picked the best one in each row (in green). If you prefer another, click it and then “Redo with my scenes”."};
+let LANG='es';try{LANG=localStorage.getItem('vdx_idioma')||((navigator.language||'es').slice(0,2)==='es'?'es':'en')}catch(e){}
+const T=s=>LANG==='en'&&D[s]!==undefined?D[s]:s;
+function traducir(raiz){if(LANG!=='en')return;const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&D[t]!==undefined)n.nodeValue=n.nodeValue.replace(t,D[t])}
+  raiz.querySelectorAll&&raiz.querySelectorAll('[data-t]').forEach(e=>{if(HT[e.dataset.t])e.innerHTML=HT[e.dataset.t]})}
+document.documentElement.lang=LANG;traducir(document.body);traducir(document.getElementById('tCrea').content);
+
 const $=id=>document.getElementById(id);const G='https://api.github.com';
 const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let TOK=mem.get('vdx_llave')||'',REPO=mem.get('vdx_repo')||'rafaugc/vdx-capturas',elegidas={},slugAct='';
 const gh=async(ruta,op={})=>{const r=await fetch(G+ruta,{...op,headers:{Authorization:'Bearer '+TOK,Accept:op.crudo?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(op.body?{'Content-Type':'application/json'}:{})},cache:'no-store'});
-  if(!r.ok){const e=new Error('GitHub respondió '+r.status);e.status=r.status;throw e}return op.crudo?r.blob():(r.status===204?null:r.json())};
+  if(!r.ok){const e=new Error(T('GitHub respondió ')+r.status);e.status=r.status;throw e}return op.crudo?r.blob():(r.status===204?null:r.json())};
 const aviso=(id,t,tipo,gir)=>{const a=$(id);a.style.display=t?'block':'none';a.className='aviso'+(tipo?' '+tipo:'');a.innerHTML=(gir?'<span class="gir"></span>':'')+(t||'')};
 const slug=n=>n.normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const limpio=n=>n.replace(/[\\/:*?"<>|]/g,' ').trim();
 function ver(app){$('pLlave').classList.toggle('oculto',app);$('pApp').classList.toggle('oculto',!app)}
 $('bLlave').onclick=()=>{$('llave').value='';$('repo').value=REPO;ver(false)};
-$('bGuardar').onclick=async()=>{TOK=$('llave').value.trim();REPO=$('repo').value.trim();if(!TOK)return aviso('avLlave','Pega la llave.','err');aviso('avLlave','Comprobando…','',1);
+$('bGuardar').onclick=async()=>{TOK=$('llave').value.trim();REPO=$('repo').value.trim();if(!TOK)return aviso('avLlave',T('Pega la llave.'),'err');aviso('avLlave',T('Comprobando…'),'',1);
   try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml');mem.set('vdx_llave',TOK);mem.set('vdx_repo',REPO);aviso('avLlave','');ver(true);listar()}
-  catch(e){aviso('avLlave',e.status===401?'La llave no es válida. Cópiala entera otra vez.':'La llave no llega al repositorio vdx-capturas. Revisa los pasos 2 y 3.','err')}};
+  catch(e){aviso('avLlave',e.status===401?T('La llave no es válida. Cópiala entera otra vez.'):T('La llave no llega al repositorio vdx-capturas. Revisa los pasos 2 y 3.'),'err')}};
 async function listar(){try{const l=await gh('/repos/'+REPO+'/contents/campanas?ref=resultados');$('antiguas').length=1;l.filter(x=>x.type==='dir').forEach(x=>$('antiguas').add(new Option(x.name,x.name)))}catch(e){}}
-const GRUPOS=[['Tele',[['TV EXPERIENCE > CTV','CTV',1],['DIGITAL VIDEO > OTT','OTT']]],['Vídeo (instream)',[['DIGITAL VIDEO > Desktop Instream','Escritorio'],['DIGITAL VIDEO > Mobile Instream','Móvil']]],
- ['Escritorio expandible',['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > EXPANDABLE > '+t,t,t==='300x250'])],['Escritorio no expandible',['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > INFRAME > '+t,t])],
- ['Móvil expandible',['300x250','300x600'].map(t=>['IN-PAGE MOBILE > EXPANDABLE > '+t,t,t==='300x600'])],['Móvil no expandible',['300x250','300x600'].map(t=>['IN-PAGE MOBILE > INFRAME > '+t,t])]];
+const GRUPOS=[[T('Tele'),[['TV EXPERIENCE > CTV','CTV',1],['DIGITAL VIDEO > OTT','OTT']]],[T('Vídeo (instream)'),[['DIGITAL VIDEO > Desktop Instream',T('Escritorio')],['DIGITAL VIDEO > Mobile Instream',T('Móvil')]]],
+ [T('Escritorio expandible'),['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > EXPANDABLE > '+t,t,t==='300x250'])],[T('Escritorio no expandible'),['970x250','300x600','300x250','160x600','728x90'].map(t=>['IN-PAGE DESKTOP > INFRAME > '+t,t])],
+ [T('Móvil expandible'),['300x250','300x600'].map(t=>['IN-PAGE MOBILE > EXPANDABLE > '+t,t,t==='300x600'])],[T('Móvil no expandible'),['300x250','300x600'].map(t=>['IN-PAGE MOBILE > INFRAME > '+t,t])]];
 function renum(){const cs=document.querySelectorAll('.crea');cs.forEach((c,i)=>{c.querySelector('.num').textContent=cs.length>1?i+1:'';c.querySelector('.quitar').style.display=cs.length>1?'':'none'})}
 function nuevaCrea(d){const c=$('tCrea').content.firstElementChild.cloneNode(true);const fm=c.querySelector('.fmts');
   GRUPOS.forEach(([g,fs])=>{const div=document.createElement('div');div.innerHTML='<b>'+g+'</b>';fs.forEach(([ruta,txt,def])=>{const l=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.value=ruta;i.checked=d?d.formatos.includes(ruta):!!def;l.appendChild(i);l.appendChild(document.createTextNode(txt));div.appendChild(l)});fm.appendChild(div)});
@@ -97,42 +103,42 @@ function ponerForm(f){$('nombre').value=f.nombre||'';$('creas').innerHTML='';(f.
 let paso=0;
 async function generar(modo){ // modo: 'nuevo' | 'escenas' | 'otras'
   const form=leerForm(),nombre=form.nombre;
-  if(!nombre)return aviso('avGen','Pon un nombre a la campaña.','err');
-  for(const c of form.creatividades){if(!/^https:\/\/showcase\.vdx\.tv\//.test(c.showcase))return aviso('avGen','Cada creatividad necesita un enlace que empiece por https://showcase.vdx.tv/','err');if(!c.formatos.length)return aviso('avGen','Marca al menos un formato en cada creatividad.','err')}
+  if(!nombre)return aviso('avGen',T('Pon un nombre a la campaña.'),'err');
+  for(const c of form.creatividades){if(!/^https:\/\/showcase\.vdx\.tv\//.test(c.showcase))return aviso('avGen',T('Cada creatividad necesita un enlace que empiece por https://showcase.vdx.tv/'),'err');if(!c.formatos.length)return aviso('avGen',T('Marca al menos un formato en cada creatividad.'),'err')}
   if(modo==='escenas')form.elegidas=elegidas;
   const nUn=form.creatividades.reduce((a,c)=>a+c.formatos.length,0);
   const inputs={config:JSON.stringify(form),nuevas:modo==='otras'?'true':'false'};
   const botones=['bGen','bRe','bNuevas'];botones.forEach(b=>$(b).disabled=true);const t0=Date.now();const estim=(modo==='escenas'?90:110)+nUn*22;
-  const pinta=t=>aviso('avGen',t+' <small>'+Math.round((Date.now()-t0)/1000)+' s · suele tardar unos '+Math.round(estim/60)+' minutos</small><div class="barra"><div style="width:'+Math.min(96,(Date.now()-t0)/10/estim)+'%"></div></div>','',1);
+  const pinta=t=>aviso('avGen',t+' <small>'+Math.round((Date.now()-t0)/1000)+T(' s · suele tardar unos ')+Math.round(estim/60)+T(' minutos')+'</small><div class="barra"><div style="width:'+Math.min(96,(Date.now()-t0)/10/estim)+'%"></div></div>','',1);
   const fin=(t,tipo)=>{clearInterval(reloj);botones.forEach(b=>$(b).disabled=false);aviso('avGen',t,tipo)};
-  let txt='Poniendo en marcha…';const reloj=setInterval(()=>pinta(txt),1000);pinta(txt);
+  let txt=T('Poniendo en marcha…');const reloj=setInterval(()=>pinta(txt),1000);pinta(txt);
   try{await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs})});
     let run=null;for(let i=0;i<30&&!run;i++){await new Promise(r=>setTimeout(r,3000));const l=await gh('/repos/'+REPO+'/actions/workflows/capturas.yml/runs?event=workflow_dispatch&per_page=5');run=l.workflow_runs.find(r=>new Date(r.created_at).getTime()>=t0-15000)}
-    if(!run)return fin('No he conseguido arrancar. Prueba otra vez en un minuto.','err');
-    const NOM={'Instalar lo necesario':'Preparando el navegador…','Preparar la campaña':'Leyendo los showcase…','Recuperar las escenas ya capturadas de esta campaña':'Recuperando escenas…','Capturar y montar los PPT':'Capturando y montando los PPT…','Guardar en la rama "resultados" (sitio fijo por campaña)':'Guardando el resultado…'};
+    if(!run)return fin(T('No he conseguido arrancar. Prueba otra vez en un minuto.'),'err');
+    const NOM={'Instalar lo necesario':T('Preparando el navegador…'),'Preparar la campaña':T('Leyendo los showcase…'),'Recuperar las escenas ya capturadas de esta campaña':T('Recuperando escenas…'),'Capturar y montar los PPT':T('Capturando y montando los PPT…'),'Guardar en la rama "resultados" (sitio fijo por campaña)':T('Guardando el resultado…')};
     for(;;){await new Promise(r=>setTimeout(r,5000));const r=await gh('/repos/'+REPO+'/actions/runs/'+run.id);
-      if(r.status==='completed'){if(r.conclusion!=='success'){let donde='';try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0].steps.find(s=>s.conclusion==='failure');if(s)donde=s.name==='Preparar la campaña'?' No he podido leer el showcase o no tiene ninguno de los formatos marcados.':' Falló en el paso «'+s.name+'».'}catch(e){}return fin('No ha salido bien.'+donde,'err')}break}
-      try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0]&&j.jobs[0].steps.find(s=>s.status==='in_progress');if(s&&NOM[s.name])txt=NOM[s.name];else if(r.status==='queued')txt='En cola…'}catch(e){}}
-    fin('Hecho en '+Math.round((Date.now()-t0)/1000)+' segundos.','ok');await cargar(slug(nombre));listar()
-  }catch(e){fin(e.status===401||e.status===403?'La llave ha caducado o no tiene permiso. Pulsa «Cambiar llave» arriba.':'Se ha cortado la conexión ('+e.message+'). Prueba otra vez.','err')}}
+      if(r.status==='completed'){if(r.conclusion!=='success'){let donde='';try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0].steps.find(s=>s.conclusion==='failure');if(s)donde=s.name==='Preparar la campaña'?T(' No he podido leer el showcase o no tiene ninguno de los formatos marcados.'):T(' Falló en el paso «')+s.name+T('».')}catch(e){}return fin(T('No ha salido bien.')+donde,'err')}break}
+      try{const j=await gh('/repos/'+REPO+'/actions/runs/'+run.id+'/jobs');const s=j.jobs[0]&&j.jobs[0].steps.find(s=>s.status==='in_progress');if(s&&NOM[s.name])txt=NOM[s.name];else if(r.status==='queued')txt=T('En cola…')}catch(e){}}
+    fin(T('Hecho en ')+Math.round((Date.now()-t0)/1000)+T(' segundos.'),'ok');await cargar(slug(nombre));listar()
+  }catch(e){fin(e.status===401||e.status===403?T('La llave ha caducado o no tiene permiso. Pulsa «Cambiar llave» arriba.'):T('Se ha cortado la conexión (')+e.message+T('). Prueba otra vez.'),'err')}}
 $('bGen').onclick=()=>generar('nuevo');$('bRe').onclick=()=>generar('escenas');$('bNuevas').onclick=()=>generar('otras');
 const crudo=(s,f)=>gh('/repos/'+REPO+'/contents/campanas/'+s+'/'+f.split('/').map(encodeURIComponent).join('/')+'?ref=resultados',{crudo:true});
 const jsonDe=async(s,f)=>JSON.parse(await (await crudo(s,f)).text());
 async function img(el,s,f){try{el.src=URL.createObjectURL(await crudo(s,f))}catch(e){}}
-async function bajar(s,f,b){const t=b.textContent;b.disabled=true;b.textContent='Descargando…';try{const bl=await crudo(s,f);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.split('/').pop();document.body.appendChild(a);a.click();a.remove()}catch(e){alert('No he podido descargarlo.')}b.disabled=false;b.textContent=t}
-async function cargar(s){slugAct=s;$('paso3').classList.remove('oculto');$('desc').innerHTML='<span class="gir"></span>Cargando el resultado…';$('laminas').innerHTML='';aviso('avRes','');
+async function bajar(s,f,b){const t=b.textContent;b.disabled=true;b.textContent=T('Descargando…');try{const bl=await crudo(s,f);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.split('/').pop();document.body.appendChild(a);a.click();a.remove()}catch(e){alert(T('No he podido descargarlo.'))}b.disabled=false;b.textContent=t}
+async function cargar(s){slugAct=s;$('paso3').classList.remove('oculto');$('desc').innerHTML='<span class="gir"></span>'+T('Cargando el resultado…');$('laminas').innerHTML='';aviso('avRes','');
   let lista,laminas=[],esc={},cfg=null;
-  try{lista=await gh('/repos/'+REPO+'/contents/campanas/'+s+'?ref=resultados')}catch(e){$('desc').innerHTML='Todavía no hay resultado guardado para esta campaña.';return}
+  try{lista=await gh('/repos/'+REPO+'/contents/campanas/'+s+'?ref=resultados')}catch(e){$('desc').innerHTML=T('Todavía no hay resultado guardado para esta campaña.');return}
   try{[laminas,esc,cfg]=await Promise.all([jsonDe(s,'laminas.json').catch(()=>[]),jsonDe(s,'escenas.json').catch(()=>({})),jsonDe(s,'campana.json').catch(()=>null)])}catch(e){}
-  $('desc').innerHTML='';lista.filter(x=>x.name.endsWith('.pptx')).forEach(x=>{const b=document.createElement('button');b.className='ver';b.style.marginRight='10px';b.style.marginBottom='8px';b.textContent='Descargar '+(x.name.startsWith('Disp')?'dispositivos'+(x.name.includes(' - ')?' · '+x.name.split(' - ').pop().replace('.pptx',''):''):'PPT de capturas');b.onclick=()=>bajar(s,x.name,b);$('desc').appendChild(b)});
+  $('desc').innerHTML='';lista.filter(x=>x.name.endsWith('.pptx')).forEach(x=>{const b=document.createElement('button');b.className='ver';b.style.marginRight='10px';b.style.marginBottom='8px';b.textContent=T('Descargar ')+(x.name.startsWith('Disp')?T('dispositivos')+(x.name.includes(' - ')?' · '+x.name.split(' - ').pop().replace('.pptx',''):''):T('PPT de capturas'));b.onclick=()=>bajar(s,x.name,b);$('desc').appendChild(b)});
   crudo(s,'avisos.txt').then(b=>b.text()).then(t=>{const un=id=>{const u=cfg&&cfg.unidades&&cfg.unidades.find(u=>u.id===id);return u?((u.creatividad?u.creatividad+' · ':'')+u.etiqueta):id};
     const f=t.trim().split('\n').filter(Boolean).map(l=>{const p=l.split(' ');
-      if(p[0]==='SINHUECO')return 'No he encontrado dónde poner '+un(p[1])+' en '+p[2]+'; esa web no sale.';
-      if(p[0]==='APROX')return un(p[1])+' en '+p[2]+': no he encontrado un hueco de anuncio y lo he colocado en un sitio aproximado. Revísalo.';
-      if(p[0]==='SINVIDEO')return un(p[1])+' en '+p[2]+': la página no tiene reproductor de vídeo; lo he puesto sobre una imagen grande. Mejor usa una página con vídeo.';
-      if(p[0]==='FALLOFORMATO')return 'No he podido capturar '+un(p[1])+' del showcase.';
+      if(p[0]==='SINHUECO')return T('No he encontrado dónde poner ')+un(p[1])+T(' en ')+p[2]+T('; esa web no sale.');
+      if(p[0]==='APROX')return un(p[1])+T(' en ')+p[2]+T(': no he encontrado un hueco de anuncio y lo he colocado en un sitio aproximado. Revísalo.');
+      if(p[0]==='SINVIDEO')return un(p[1])+T(' en ')+p[2]+T(': la página no tiene reproductor de vídeo; lo he puesto sobre una imagen grande. Mejor usa una página con vídeo.');
+      if(p[0]==='FALLOFORMATO')return T('No he podido capturar ')+un(p[1])+T(' del showcase.');
       if(p[0]==='AVISO')return l.slice(6);return null}).filter(Boolean);
-    if(f.length)aviso('avRes','Avisos:<br>· '+f.join('<br>· '),'nota')}).catch(()=>{});
+    if(f.length)aviso('avRes',T('Avisos:<br>· ')+f.join('<br>· '),'nota')}).catch(()=>{});
   laminas.forEach(l=>{const d=document.createElement('div');d.className='lam';d.innerHTML='<div class="im"><img></div><p></p>';d.querySelector('p').textContent=l.titulo;const i=d.querySelector('img');img(i,s,l.img);d.querySelector('.im').onclick=()=>{$('zoom').querySelector('img').src=i.src;$('zoom').style.display='flex'};$('laminas').appendChild(d)});
   if(cfg&&cfg.formulario)ponerForm(cfg.formulario);
   else if(cfg&&cfg.showcase)ponerForm({nombre:cfg.nombre,creatividades:[{nombre:'',showcase:cfg.showcase,formatos:[cfg.ctv&&'TV EXPERIENCE > CTV',cfg.desktop&&cfg.desktop.formato,cfg.movil&&cfg.movil.formato].filter(Boolean),webs_escritorio:cfg.desktop?cfg.desktop.webs.map(w=>w.nombre+' | '+w.url).join('\n'):'',webs_movil:cfg.movil?cfg.movil.webs.map(w=>w.nombre+' | '+w.url).join('\n'):''}]});
@@ -145,5 +151,7 @@ async function cargar(s){slugAct=s;$('paso3').classList.remove('oculto');$('desc
     $('escenas').appendChild(h);$('escenas').appendChild(c)})}
 $('zoom').onclick=()=>$('zoom').style.display='none';
 $('antiguas').onchange=()=>{if($('antiguas').value)cargar($('antiguas').value)};
-nuevaCrea();if(TOK){ver(true);listar()}else ver(false);
+$('idioma').value=LANG;$('idioma').onchange=()=>{try{localStorage.setItem('vdx_idioma',$('idioma').value);sessionStorage.setItem('vdx_form',JSON.stringify(leerForm()))}catch(e){}location.reload()};
+let previo=null;try{previo=JSON.parse(sessionStorage.getItem('vdx_form'));sessionStorage.removeItem('vdx_form')}catch(e){}
+if(previo)ponerForm(previo);else nuevaCrea();if(TOK){ver(true);listar()}else ver(false);
 </script></body></html>
